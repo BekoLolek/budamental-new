@@ -1,95 +1,90 @@
-import { PrismaClient } from '@prisma/client';
-
-const globalForPrisma = globalThis;
-
-const prisma = globalForPrisma.prisma ?? new PrismaClient();
-
-if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;
+import { sql } from '@vercel/postgres';
 
 export async function initializeDatabase() {
-  // Prisma handles migrations separately - this is just a connection check
   try {
-    await prisma.$connect();
+    await sql`
+      CREATE TABLE IF NOT EXISTS team_members (
+        id SERIAL PRIMARY KEY,
+        name VARCHAR(255) NOT NULL,
+        image VARCHAR(500),
+        specializations TEXT[],
+        availability VARCHAR(255),
+        phone VARCHAR(100),
+        email VARCHAR(255),
+        description TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `;
     return true;
   } catch (error) {
-    console.error('Database connection error:', error);
+    console.error('Database initialization error:', error);
     return false;
   }
 }
 
 export async function getAllMembers() {
-  const members = await prisma.teamMember.findMany({
-    orderBy: { id: 'asc' }
-  });
-  return members.map(formatMember);
+  const { rows } = await sql`
+    SELECT * FROM team_members ORDER BY id ASC
+  `;
+  return rows.map(formatMember);
 }
 
 export async function getMemberById(id) {
-  const member = await prisma.teamMember.findUnique({
-    where: { id: parseInt(id) }
-  });
-  return member ? formatMember(member) : null;
+  const { rows } = await sql`
+    SELECT * FROM team_members WHERE id = ${id}
+  `;
+  return rows[0] ? formatMember(rows[0]) : null;
 }
 
 export async function createMember(member) {
-  const created = await prisma.teamMember.create({
-    data: {
-      name: member.name,
-      image: member.image,
-      specializations: member.specializations || [],
-      availability: member.availability,
-      phone: member.contact?.phone || '',
-      email: member.contact?.email || '',
-      description: member.description,
-    }
-  });
-  return formatMember(created);
+  const { rows } = await sql`
+    INSERT INTO team_members (name, image, specializations, availability, phone, email, description)
+    VALUES (
+      ${member.name},
+      ${member.image},
+      ${member.specializations},
+      ${member.availability},
+      ${member.contact?.phone || ''},
+      ${member.contact?.email || ''},
+      ${member.description}
+    )
+    RETURNING *
+  `;
+  return formatMember(rows[0]);
 }
 
 export async function updateMember(id, member) {
-  const updated = await prisma.teamMember.update({
-    where: { id: parseInt(id) },
-    data: {
-      name: member.name,
-      image: member.image,
-      specializations: member.specializations || [],
-      availability: member.availability,
-      phone: member.contact?.phone || '',
-      email: member.contact?.email || '',
-      description: member.description,
-    }
-  });
-  return formatMember(updated);
+  const { rows } = await sql`
+    UPDATE team_members SET
+      name = ${member.name},
+      image = ${member.image},
+      specializations = ${member.specializations},
+      availability = ${member.availability},
+      phone = ${member.contact?.phone || ''},
+      email = ${member.contact?.email || ''},
+      description = ${member.description},
+      updated_at = CURRENT_TIMESTAMP
+    WHERE id = ${id}
+    RETURNING *
+  `;
+  return rows[0] ? formatMember(rows[0]) : null;
 }
 
 export async function deleteMember(id) {
-  try {
-    await prisma.teamMember.delete({
-      where: { id: parseInt(id) }
-    });
-    return true;
-  } catch {
-    return false;
-  }
+  const { rowCount } = await sql`
+    DELETE FROM team_members WHERE id = ${id}
+  `;
+  return rowCount > 0;
 }
 
 export async function seedDatabase(members) {
   // Clear existing data
-  await prisma.teamMember.deleteMany();
+  await sql`DELETE FROM team_members`;
 
   // Insert all members
   for (const member of members) {
-    await prisma.teamMember.create({
-      data: {
-        name: member.name,
-        image: member.image,
-        specializations: member.specializations || [],
-        availability: member.availability,
-        phone: member.contact?.phone || '',
-        email: member.contact?.email || '',
-        description: member.description,
-      }
-    });
+    await createMember(member);
   }
 
   return await getAllMembers();
@@ -110,4 +105,4 @@ function formatMember(row) {
   };
 }
 
-export { prisma };
+export { sql };
