@@ -1,4 +1,4 @@
-import { sql, initializeDatabase, getAllMembers, createMember } from '../lib/db.js';
+import { initializeDatabase, seedDatabase } from '../lib/db.js';
 import { getTokenFromHeader, verifyToken } from '../lib/auth.js';
 
 // Initial data from the static file
@@ -91,18 +91,8 @@ export default async function handler(req, res) {
   try {
     await initializeDatabase();
 
-    // Check if there's already data
-    const existing = await getAllMembers();
-    if (existing.length > 0) {
-      return res.status(400).json({ error: 'Az adatbázis már tartalmaz adatokat', count: existing.length });
-    }
-
-    // Seed the database
-    for (const member of initialMembers) {
-      await createMember(member);
-    }
-
-    const members = await getAllMembers();
+    // Seed the database (replaces existing data)
+    const members = await seedDatabase(initialMembers);
     return res.status(200).json({ success: true, count: members.length, members });
   } catch (error) {
     console.error('Seed error:', error);
