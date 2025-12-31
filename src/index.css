@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700&family=Nunito:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body text-bark-800 bg-cream-100 antialiased;
+  }
+
+  /* Subtle grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  ::selection {
+    @apply bg-sage-200 text-sage-900;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-6xl mx-auto px-6 md:px-8 lg:px-12;
+  }
+
+  .organic-shape {
+    border-radius: 62% 38% 46% 54% / 60% 45% 55% 40%;
+  }
+
+  .organic-shape-2 {
+    border-radius: 45% 55% 62% 38% / 53% 60% 40% 47%;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Smooth reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .reveal.visible {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  /* Staggered children animation */
+  .stagger-children > * {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .stagger-children.visible > *:nth-child(1) { animation: fadeInUp 0.5s ease-out 0.1s forwards; }
+  .stagger-children.visible > *:nth-child(2) { animation: fadeInUp 0.5s ease-out 0.2s forwards; }
+  .stagger-children.visible > *:nth-child(3) { animation: fadeInUp 0.5s ease-out 0.3s forwards; }
+  .stagger-children.visible > *:nth-child(4) { animation: fadeInUp 0.5s ease-out 0.4s forwards; }
+  .stagger-children.visible > *:nth-child(5) { animation: fadeInUp 0.5s ease-out 0.5s forwards; }
+  .stagger-children.visible > *:nth-child(6) { animation: fadeInUp 0.5s ease-out 0.6s forwards; }
+  .stagger-children.visible > *:nth-child(7) { animation: fadeInUp 0.5s ease-out 0.7s forwards; }
+  .stagger-children.visible > *:nth-child(8) { animation: fadeInUp 0.5s ease-out 0.8s forwards; }
+
+  /* Button styles */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4
+           bg-sage-500 text-white font-semibold rounded-full
+           shadow-soft hover:bg-sage-600 hover:shadow-soft-lg
+           transition-all duration-300 ease-out
+           focus:outline-none focus:ring-2 focus:ring-sage-400 focus:ring-offset-2 focus:ring-offset-cream-100;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3
+           bg-cream-300 text-bark-700 font-medium rounded-full
+           hover:bg-cream-400 transition-all duration-300 ease-out
+           focus:outline-none focus:ring-2 focus:ring-bark-300 focus:ring-offset-2 focus:ring-offset-cream-100;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-white rounded-3xl shadow-soft p-6 md:p-8;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 ease-out hover:shadow-soft-lg hover:-translate-y-1;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,142 +1,16 @@
 <!DOCTYPE html>
 <html lang="hu">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="92sr6jIovzYyif6L_2p3m3Fs3BBgrKkU0XTT6A-wpIo" />
-    <meta name="keywords"
-        content="budamental, budamentál, pszichológiai, tanácsadó,pszichológus, tanácsadó, tanácsadás, trauma, traumafeldolgozás, gyászfeldolgozás, serdülő, nehézség, szorongás, válság, krízis, stressz, Goral Barbara" />
-    <title>Budamentál</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/styles.css">
-    <link id="u-theme-google-font" rel="stylesheet"
-        href="https://fonts.googleapis.com/css?family=Roboto:100,100i,300,300i,400,400i,500,500i,700,700i,900,900i|Open+Sans:300,300i,400,400i,500,500i,600,600i,700,700i,800,800i">
-    <link id="u-page-google-font" rel="stylesheet"
-        href="https://fonts.googleapis.com/css?family=Lato:100,100i,300,300i,400,400i,700,700i,900,900i|Bebas+Neue:400">
-</head>
-
-<body>
-
-
-    <script src="/js/loadData.js"></script>
-
-    <!-- Navbar -->
-    <div id="navbar_container">
-        <nav class="navbar navbar-expand-lg navbar-light ">
-            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#BudaMentál">BUDAMENTÁL</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#Szakembereink">SZAKEMBEREINK</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#Rendelőnk">RENDELŐNK</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#Kapcsolat">KAPCSOLAT</a>
-                    </li>
-                </ul>
-            </div>
-        </nav>
-        <div id="kanape_image_container"><img src="/img/site/kanap.png" id="kanape_image"></div>
-        <img src="/img/site/2buborek.png" id="ket_bubi">
-    </div>
-    <!-- Home Section -->
-    <div id="intro_container">
-        <section id="BudaMentál" class="d-flex align-items-center justify-content-center section-item">
-            <div class="container text-center ">
-                <h1 id="main_title">BudaMentál</h1>
-                <h2 id="main_subtitle">[Pszichológiai Tanácsadó]</h2>
-                <p style="text-align: justify; font-family: Lato,sans-serif; font-size: 23px; color: black;">Buda
-                    centrumában található rendelőnkben biztonságos, elfogadó, barátságos légkör fogadja .Elkötelezett
-                    szakemberekből álló praxisközösségünk a pszichológiai problémák széles körének kezelésében jártas.
-                    Időpontot kérhet személyesen is a választott munkatársunktól, ha pedig online jelentkezik be (a
-                    honlapon
-                    keresztül a Kapcsolat ablakban) segítünk megtalálni csapatunkban az önnek leginkább megfelelő
-                    kollégát.
-                </p>
-            </div>
-
-
-        </section>
-    </div>
-    <div id="szakembereink_container">
-        <section id="Szakembereink" class="section-item">
-            <h3
-                style="font-family: Roboto,sans-serif; font-size: 50px; color: black; text-align: center; padding-bottom: 40px; padding-top: 20px;">
-                [Szakembereink]</h3>
-            <div class="container" id="team-container">
-
-
-            </div>
-        </section>
-    </div>
-    <!-- Services Section -->
-    <!-- <section id="Rendelőnk">
-        <div class="container">
-            <h3
-                style="font-family: Roboto,sans-serif; font-size: 50px; color: black; text-align: center; padding-bottom: 40px; padding-top: 20px;">
-                [Rendelőnk]</h3>
-            <p>We offer a range of services, including individual therapy, couples counseling, and group therapy.</p>
-        </div>
-    </section> -->
-
-    <section id="Kapcsolat">
-        <div class="kapcsolat-container container">
-            <h1
-                style="font-family: Roboto,sans-serif; font-size: 48px; color: black; text-align: center; padding-bottom: 40px; padding-top: 20px;">
-                [Kapcsolat]</h1>
-            <p class="text-muted mb-4" style="text-align: center;">Írjon nekünk és 24 órán belül felvesszük Önnel a
-                kapcsolatot.</p>
-            <form method="POST" action="https://formsubmit.co/ccc6f8f3c2db9c4242e9ee11227af89b" target="_blank">
-                <div class="form-group">
-                    <input type="text" placeholder="TELJES NÉV" class="form-control" name="name" id="name" required />
-                </div>
-                <div class="form-group">
-                    <input type="email" placeholder="EMAIL CÍM" class="form-control" name="email" id="email" required />
-                </div>
-                <div class="form-group">
-                    <input type="tel" placeholder="TELEFONSZÁM" class="form-control" name="phone" id="phone" required />
-                </div>
-                <div class="form-group">
-                    <textarea placeholder="MIBEN VÁR SEGÍTSÉGET?" class="form-control" name="message" id="message"
-                        rows="3" required></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary"
-                    style="width: 100%; background-color: rgb(58, 169, 33); color: black;">KÜLDÉS</button>
-                <!-- FormSubmit setup -->
-                <input type="hidden" name="_next" value="https://budamental.hu/email.html">
-                <input type="hidden" name="_subject" value="Új jelentkező!">
-                <input type="hidden" name="_captcha" value="false">
-                <input type="text" name="_honey" style="display:none">
-            </form>
-            <div>
-                <h2
-                    style="font-family: Roboto,sans-serif; font-size: 48px; color: rgb(58, 169, 33); text-align: center;">
-                    BudaMentál Pszichológiai Tanácsadó</h2>
-                <p class="text-muted" style="text-align: center;">1015 Budapest,<br />Széna tér 7. 1. emelet
-                    2.<br />(6-os kapucsengő)</p>
-                <div class="embed-responsive embed-responsive-16by9">
-                    <iframe class="embed-responsive-item"
-                        src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=Sz%C3%A9na%20t%C3%A9r%207%20Budapest,%20Hungary+()&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
-                        allowfullscreen></iframe>
-                </div>
-            </div>
-        </div>
-
-        <div id="bottom-padding" style="padding-bottom: 50px;"></div>
-    </section>
-
-
-    <!-- Bootstrap JS and dependencies -->
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-</body>
-
+    <meta name="keywords" content="budamental, budamentál, pszichológiai, tanácsadó, pszichológus, tanácsadás, trauma, traumafeldolgozás, gyászfeldolgozás, serdülő, nehézség, szorongás, válság, krízis, stressz, Goral Barbara" />
+    <meta name="description" content="BudaMentál Pszichológiai Tanácsadó - Buda centrumában található rendelőnkben biztonságos, elfogadó, barátságos légkör fogadja." />
+    <title>BudaMentál - Pszichológiai Tanácsadó</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
